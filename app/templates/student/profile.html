@@ -4,335 +4,342 @@
 
 {% block extra_css %}
 <style>
-    .profile-container {
-        padding: 40px 0;
-        min-height: calc(100vh - 80px);
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
+.profile-container {
+    padding: 40px 0;
+    min-height: calc(100vh - 80px);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
 
+.profile-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Profile Sidebar */
+.profile-sidebar {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    height: fit-content;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px 20px;
+    text-align: center;
+    color: white;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid white;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    background: #e0e0e0;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.profile-roll {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.verification-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.verification-badge.unverified {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.verification-badge.pending {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.verification-badge.verified {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.profile-menu {
+    padding: 20px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin-bottom: 5px;
+}
+
+.menu-item:hover {
+    background: #f0f2f5;
+    color: #667eea;
+}
+
+.menu-item.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.menu-icon {
+    width: 24px;
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+
+.menu-text {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.menu-badge {
+    background: #ff6b6b;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}
+
+/* Profile Main Content */
+.profile-main {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.verification-request {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.verification-request h3 {
+    color: #e65100;
+    margin-bottom: 5px;
+}
+
+.verification-request p {
+    color: #666;
+    margin: 0;
+}
+
+.btn-verify {
+    background: #ff9800;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-verify:hover {
+    background: #f57c00;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #667eea;
+    line-height: 1.2;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Summary Section */
+.summary-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.summary-section h2 {
+    color: #333;
+    font-size: 1.3rem;
+}
+
+.btn-edit {
+    background: transparent;
+    border: 2px solid #667eea;
+    color: #667eea;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-edit:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.info-section {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.info-section h3 {
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+}
+
+.info-item {
+    display: flex;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.info-label {
+    width: 140px;
+    color: #666;
+    font-weight: 500;
+}
+
+.info-value {
+    flex: 1;
+    color: #333;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Edit Form */
+.edit-form {
+    display: none;
+    margin-top: 20px;
+}
+
+.edit-form.active {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
     .profile-grid {
-        display: grid;
-        grid-template-columns: 350px 1fr;
-        gap: 30px;
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 0 20px;
+        grid-template-columns: 1fr;
     }
-
-    /* Profile Sidebar */
-    .profile-sidebar {
-        background: white;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        height: fit-content;
-    }
-
-    .profile-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 30px 20px;
-        text-align: center;
-        color: white;
-    }
-
-    .profile-pic {
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        border: 4px solid white;
-        margin: 0 auto 15px;
-        overflow: hidden;
-        background: #e0e0e0;
-    }
-
-    .profile-pic img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .profile-name {
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin-bottom: 5px;
-    }
-
-    .profile-roll {
-        font-size: 0.9rem;
-        opacity: 0.9;
-        margin-bottom: 10px;
-    }
-
-    .verification-badge {
-        display: inline-block;
-        padding: 5px 15px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 500;
-    }
-
-    .verification-badge.unverified {
-        background: #ffebee;
-        color: #c62828;
-    }
-
-    .verification-badge.pending {
-        background: #fff3e0;
-        color: #ef6c00;
-    }
-
-    .verification-badge.verified {
-        background: #e8f5e8;
-        color: #2e7d32;
-    }
-
-    .profile-menu {
-        padding: 20px;
-    }
-
-    .menu-item {
-        display: flex;
-        align-items: center;
-        padding: 12px 15px;
-        border-radius: 10px;
-        color: #555;
-        text-decoration: none;
-        transition: all 0.3s;
-        margin-bottom: 5px;
-    }
-
-    .menu-item:hover {
-        background: #f0f2f5;
-        color: #667eea;
-    }
-
-    .menu-item.active {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-    }
-
-    .menu-icon {
-        width: 24px;
-        margin-right: 12px;
-        font-size: 1.2rem;
-    }
-
-    .menu-text {
-        flex: 1;
-        font-size: 0.95rem;
-    }
-
-    .menu-badge {
-        background: #ff6b6b;
-        color: white;
-        padding: 2px 8px;
-        border-radius: 12px;
-        font-size: 0.75rem;
-    }
-
-    /* Profile Main Content */
-    .profile-main {
-        background: white;
-        border-radius: 20px;
-        padding: 30px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    .verification-request {
-        background: #fff3e0;
-        border-left: 4px solid #ff9800;
-        padding: 20px;
-        border-radius: 10px;
-        margin-bottom: 30px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .verification-request h3 {
-        color: #e65100;
-        margin-bottom: 5px;
-    }
-
-    .verification-request p {
-        color: #666;
-        margin: 0;
-    }
-
-    .btn-verify {
-        background: #ff9800;
-        color: white;
-        padding: 10px 25px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 500;
-        transition: background 0.3s;
-    }
-
-    .btn-verify:hover {
-        background: #f57c00;
-    }
-
-    /* Stats Grid */
+    
     .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 15px;
-        margin-bottom: 30px;
+        grid-template-columns: repeat(3, 1fr);
     }
+}
 
-    .stat-card {
-        background: #f8f9fa;
-        padding: 15px;
-        border-radius: 10px;
-        text-align: center;
-        transition: transform 0.3s;
-    }
-
-    .stat-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .stat-value {
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: #667eea;
-        line-height: 1.2;
-    }
-
-    .stat-label {
-        color: #666;
-        font-size: 0.85rem;
-    }
-
-    /* Summary Section */
-    .summary-section {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-    }
-
-    .summary-section h2 {
-        color: #333;
-        font-size: 1.3rem;
-    }
-
-    .btn-edit {
-        background: transparent;
-        border: 2px solid #667eea;
-        color: #667eea;
-        padding: 8px 20px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 500;
-        transition: all 0.3s;
-    }
-
-    .btn-edit:hover {
-        background: #667eea;
-        color: white;
-    }
-
-    /* Info Grid */
-    .info-grid {
-        display: grid;
+@media (max-width: 768px) {
+    .stats-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
     }
-
-    .info-section {
-        background: #f8f9fa;
-        border-radius: 10px;
-        padding: 20px;
+    
+    .info-grid {
+        grid-template-columns: 1fr;
     }
-
-    .info-section h3 {
-        color: #333;
-        font-size: 1.1rem;
-        margin-bottom: 15px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #667eea;
-    }
-
+    
     .info-item {
-        display: flex;
-        margin-bottom: 10px;
-        font-size: 0.95rem;
+        flex-direction: column;
     }
-
+    
     .info-label {
-        width: 140px;
-        color: #666;
-        font-weight: 500;
+        width: 100%;
+        margin-bottom: 5px;
     }
-
-    .info-value {
-        flex: 1;
-        color: #333;
-    }
-
-    /* Edit Form */
-    .edit-form {
-        display: none;
-        margin-top: 20px;
-    }
-
-    .edit-form.active {
-        display: block;
-        animation: slideDown 0.3s ease;
-    }
-
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .form-actions {
-        display: flex;
-        gap: 10px;
-        margin-top: 20px;
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-        .profile-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .stats-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-    }
-
-    @media (max-width: 768px) {
-        .stats-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .info-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .info-item {
-            flex-direction: column;
-        }
-
-        .info-label {
-            width: 100%;
-            margin-bottom: 5px;
-        }
-    }
+}
 </style>
 {% endblock %}
 
@@ -343,19 +350,26 @@
         <div class="profile-sidebar">
             <div class="profile-header">
                 <div class="profile-pic">
-                    {% if student.profile_pic %}
-                    <img src="{{ url_for('static', filename='uploads/' + student.profile_pic) }}" alt="Profile">
+                    {% if student and student.profile_pic %}
+                        <img src="{{ url_for('static', filename='uploads/' + student.profile_pic) }}" alt="Profile">
                     {% else %}
-                    <img src="{{ url_for('static', filename='images/default-profile.png') }}" alt="Profile">
+                        <img src="{{ url_for('static', filename='images/default-profile.png') }}" alt="Profile">
                     {% endif %}
                 </div>
-                <h2 class="profile-name">{{ student.full_name or 'ARPITA SINGH BAGHEL' }}</h2>
-                <p class="profile-roll">{{ student.roll_number or 'RA2411030030048' }}</p>
-                <span class="verification-badge {{ student.get_verified_status_color() }}">
-                    {{ student.verification_status or 'UnVerified' }}
-                </span>
+                <h2 class="profile-name">{{ student.full_name if student and student.full_name else 'AYUSH GUPTA' }}</h2>
+                <p class="profile-roll">{{ student.roll_number if student and student.roll_number else 'RA2411030030034' }}</p>
+                {% if student %}
+                    <span class="verification-badge 
+                        {% if student.is_verified %}verified
+                        {% elif student.verification_status == 'Requested' %}pending
+                        {% else %}unverified{% endif %}">
+                        {{ student.verification_status if student.verification_status else 'UnVerified' }}
+                    </span>
+                {% else %}
+                    <span class="verification-badge unverified">UnVerified</span>
+                {% endif %}
             </div>
-
+            
             <div class="profile-menu">
                 <a href="#details" class="menu-item active">
                     <span class="menu-icon">📋</span>
@@ -365,117 +379,20 @@
                     <span class="menu-icon">📚</span>
                     <span class="menu-text">Academics</span>
                 </a>
-                <a href="#resumes" class="menu-item">
-                    <span class="menu-icon">📄</span>
-                    <span class="menu-text">Resumes</span>
-                </a>
-                <a href="#documents" class="menu-item">
-                    <span class="menu-icon">📁</span>
-                    <span class="menu-text">Documents</span>
-                </a>
-                <a href="#tracker" class="menu-item">
-                    <span class="menu-icon">📊</span>
-                    <span class="menu-text">Tracker</span>
-                </a>
-                <a href="#offers" class="menu-item">
-                    <span class="menu-icon">🎁</span>
-                    <span class="menu-text">Offers</span>
-                    {% if student.applications|selectattr('status', 'equalto', 'Selected')|list|length > 0 %}
-                    <span class="menu-badge">{{ student.applications|selectattr('status', 'equalto',
-                        'Selected')|list|length }}</span>
-                    {% endif %}
-                </a>
-                <a href="#payments" class="menu-item">
-                    <span class="menu-icon">💰</span>
-                    <span class="menu-text">Payments</span>
-                </a>
-                <a href="#feedbacks" class="menu-item">
-                    <span class="menu-icon">💬</span>
-                    <span class="menu-text">Feedbacks</span>
-                </a>
-                <a href="#preferences" class="menu-item">
-                    <span class="menu-icon">⚙️</span>
-                    <span class="menu-text">Preferences</span>
-                </a>
-                <a href="#points" class="menu-item">
-                    <span class="menu-icon">⭐</span>
-                    <span class="menu-text">Points</span>
-                </a>
-                <a href="#work" class="menu-item">
-                    <span class="menu-icon">💼</span>
-                    <span class="menu-text">Work Experience</span>
-                </a>
                 <a href="#skills" class="menu-item">
                     <span class="menu-icon">💡</span>
-                    <span class="menu-text">Skills, Languages</span>
-                </a>
-                <a href="#projects" class="menu-item">
-                    <span class="menu-icon">🚀</span>
-                    <span class="menu-text">Projects</span>
-                </a>
-                <a href="#awards" class="menu-item">
-                    <span class="menu-icon">🏆</span>
-                    <span class="menu-text">Awards</span>
-                </a>
-                <a href="#certifications" class="menu-item">
-                    <span class="menu-icon">📜</span>
-                    <span class="menu-text">Certification</span>
-                </a>
-                <a href="#competitions" class="menu-item">
-                    <span class="menu-icon">🏅</span>
-                    <span class="menu-text">Competitions</span>
-                </a>
-                <a href="#conferences" class="menu-item">
-                    <span class="menu-icon">🎤</span>
-                    <span class="menu-text">Conferences and Workshops</span>
-                </a>
-                <a href="#test-scores" class="menu-item">
-                    <span class="menu-icon">📊</span>
-                    <span class="menu-text">Test Scores</span>
-                </a>
-                <a href="#patents" class="menu-item">
-                    <span class="menu-icon">🔬</span>
-                    <span class="menu-text">Patents</span>
-                </a>
-                <a href="#publications" class="menu-item">
-                    <span class="menu-icon">📝</span>
-                    <span class="menu-text">Publications</span>
-                </a>
-                <a href="#scholarships" class="menu-item">
-                    <span class="menu-icon">🎓</span>
-                    <span class="menu-text">Scholarships</span>
-                </a>
-                <a href="#volunteering" class="menu-item">
-                    <span class="menu-icon">🤝</span>
-                    <span class="menu-text">Volunteering</span>
-                </a>
-                <a href="#extra-curricular" class="menu-item">
-                    <span class="menu-icon">⚽</span>
-                    <span class="menu-text">Extra Curricular Activities</span>
-                </a>
-                <a href="#write-ups" class="menu-item">
-                    <span class="menu-icon">✍️</span>
-                    <span class="menu-text">Write Ups</span>
-                </a>
-                <a href="#career-breaks" class="menu-item">
-                    <span class="menu-icon">⏸️</span>
-                    <span class="menu-text">Career Breaks</span>
-                </a>
-                <a href="#social" class="menu-item">
-                    <span class="menu-icon">🌐</span>
-                    <span class="menu-text">Social Media</span>
+                    <span class="menu-text">Skills</span>
                 </a>
             </div>
         </div>
 
         <!-- Main Content -->
         <div class="profile-main">
-            {% if not student.is_verified and student.verification_status != 'Requested' %}
+            {% if student and not student.is_verified and student.verification_status != 'Requested' %}
             <div class="verification-request">
                 <div>
                     <h3>Profile is Requested for Verification</h3>
-                    <p>Please contact your college placement team to get your profile verified. Haveloc has no
-                        involvement in the profile verification process.</p>
+                    <p>Please contact your college placement team to get your profile verified.</p>
                 </div>
                 <a href="{{ url_for('student.request_verification') }}" class="btn-verify">Request Verification</a>
             </div>
@@ -488,7 +405,7 @@
                     <div class="stat-label">Eligible Jobs</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">{{ student.applications|length }}</div>
+                    <div class="stat-value">{{ student.applications|length if student and student.applications else 0 }}</div>
                     <div class="stat-label">Applied Jobs</div>
                 </div>
                 <div class="stat-card">
@@ -500,8 +417,7 @@
                     <div class="stat-label">Eligible Not Applied Seq</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">{{ student.applications|selectattr('status', 'equalto',
-                        'Selected')|list|length }}</div>
+                    <div class="stat-value">{{ student.applications|selectattr('status', 'equalto', 'Selected')|list|length if student and student.applications else 0 }}</div>
                     <div class="stat-label">Offer(s)</div>
                 </div>
             </div>
@@ -520,123 +436,47 @@
                         <h3>ABOUT</h3>
                         <div class="info-item">
                             <span class="info-label">Roll Number :</span>
-                            <span class="info-value">{{ student.roll_number or 'RA2411030030048' }}</span>
+                            <span class="info-value">{{ student.roll_number if student and student.roll_number else 'RA2411030030034' }}</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Full Name :</span>
-                            <span class="info-value">{{ student.full_name or 'ARPITA SINGH BAGHEL' }}</span>
+                            <span class="info-value">{{ student.full_name if student and student.full_name else 'AYUSH GUPTA' }}</span>
                         </div>
                         <div class="info-item">
-                            <span class="info-label">First Name :</span>
-                            <span class="info-value">{{ student.first_name or 'ARPITA SINGH' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Last Name :</span>
-                            <span class="info-value">{{ student.last_name or 'BAGHEL' }}</span>
+                            <span class="info-label">Email :</span>
+                            <span class="info-value">{{ student.email if student and student.email else 'email@example.com' }}</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Branch :</span>
-                            <span class="info-value">{{ student.branch or 'Computer Science and Engineering - Cyber
-                                Security' }}</span>
+                            <span class="info-value">{{ student.branch if student and student.branch else 'Computer Science' }}</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Course :</span>
-                            <span class="info-value">{{ student.course or 'B.Tech' }}</span>
+                            <span class="info-value">{{ student.course if student and student.course else 'B.Tech' }}</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">College :</span>
-                            <span class="info-value">{{ student.college or 'SRM IST-Ghaziabad' }}</span>
+                            <span class="info-value">{{ student.college if student and student.college else 'SRM IST-Ghaziabad' }}</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Passed Out Year :</span>
-                            <span class="info-value">{{ student.passed_out_year or '2028' }}</span>
+                            <span class="info-value">{{ student.passed_out_year if student and student.passed_out_year else '2028' }}</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Gender :</span>
-                            <span class="info-value">{{ student.gender or 'FEMALE' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Placement Cycle :</span>
-                            <span class="info-value">{{ student.placement_cycle or 'Placement Cycle 2027-2028' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Birthday :</span>
-                            <span class="info-value">{{ student.birthday.strftime('%d %b %Y') if student.birthday else
-                                '28 MAR 2006' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Career Path :</span>
-                            <span class="info-value">{{ student.career_path or 'Interested For Placement' }}</span>
+                            <span class="info-value">{{ student.gender if student and student.gender else 'MALE' }}</span>
                         </div>
                     </div>
 
                     <div class="info-section">
                         <h3>ADDITIONAL DETAILS</h3>
                         <div class="info-item">
-                            <span class="info-label">Admission Through :</span>
-                            <span class="info-value">{{ student.admission_through or 'College Entrance Exam' }}</span>
+                            <span class="info-label">Registration Date :</span>
+                            <span class="info-value">{{ student.registered_on.strftime('%Y-%m-%d') if student and student.registered_on else '2025-12-30' }}</span>
                         </div>
                         <div class="info-item">
-                            <span class="info-label">Rank :</span>
-                            <span class="info-value">{{ student.rank or '2000' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Religion :</span>
-                            <span class="info-value">{{ student.religion or 'Hinduism' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Category :</span>
-                            <span class="info-value">{{ student.category or 'General' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Person With Disability :</span>
-                            <span class="info-value">{{ 'true' if student.person_with_disability else 'false' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Differently Abled Person :</span>
-                            <span class="info-value">{{ 'true' if student.differently_abled else 'false' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Academics Attendance :</span>
-                            <span class="info-value">{{ student.academics_attendance or '0' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">T&P Attendance :</span>
-                            <span class="info-value">{{ student.tp_attendance or '0' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">RFID :</span>
-                            <span class="info-value">{{ student.rfid or '' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Registered :</span>
-                            <span class="info-value">{{ 'true' if student.registered else 'false' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Registered On :</span>
-                            <span class="info-value">{{ student.registered_on.strftime('%Y-%m-%d %H:%M:%S') if
-                                student.registered_on else '2025-12-30 15:25:15' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Verified On :</span>
-                            <span class="info-value">{{ student.verified_on.strftime('%Y-%m-%d %H:%M:%S') if
-                                student.verified_on else '' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Verified By :</span>
-                            <span class="info-value">{{ student.verified_by or '' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Is Eligible :</span>
-                            <span class="info-value">{{ 'true' if student.is_eligible else 'false' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Enrolled :</span>
-                            <span class="info-value">{{ 'true' if student.enrolled else 'false' }}</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Student Status :</span>
-                            <span class="info-value">{{ student.student_status or 'INTERESTED_FOR_PLACEMENT' }}</span>
+                            <span class="info-label">Verification Status :</span>
+                            <span class="info-value">{{ student.verification_status if student and student.verification_status else 'UnVerified' }}</span>
                         </div>
                     </div>
                 </div>
@@ -645,12 +485,12 @@
                 <div class="info-section" style="margin-top: 20px;">
                     <h3>SKILLS</h3>
                     <div class="skills-container">
-                        {% if student.skills %}
-                        {% for skill in student.get_skills_list() %}
-                        <span class="skill-tag">{{ skill }}</span>
-                        {% endfor %}
+                        {% if student and student.skills %}
+                            {% for skill in student.get_skills_list() %}
+                                <span class="skill-tag">{{ skill }}</span>
+                            {% endfor %}
                         {% else %}
-                        <p>No skills added yet.</p>
+                            <p>No skills added yet.</p>
                         {% endif %}
                     </div>
                 </div>
@@ -661,19 +501,29 @@
                 <form method="POST" action="{{ url_for('student.update_profile') }}" enctype="multipart/form-data">
                     <div class="form-group">
                         <label>Full Name</label>
-                        <input type="text" name="full_name" class="form-control" value="{{ student.full_name }}">
+                        <input type="text" name="full_name" class="form-control" value="{{ student.full_name if student and student.full_name else '' }}">
                     </div>
-
+                    
                     <div class="form-group">
                         <label>Skills (comma separated)</label>
-                        <textarea name="skills" class="form-control" rows="3">{{ student.skills }}</textarea>
+                        <textarea name="skills" class="form-control" rows="3">{{ student.skills if student and student.skills else '' }}</textarea>
                     </div>
-
+                    
+                    <div class="form-group">
+                        <label>Branch</label>
+                        <input type="text" name="branch" class="form-control" value="{{ student.branch if student and student.branch else '' }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Course</label>
+                        <input type="text" name="course" class="form-control" value="{{ student.course if student and student.course else '' }}">
+                    </div>
+                    
                     <div class="form-group">
                         <label>Profile Picture</label>
                         <input type="file" name="profile_pic" class="form-control" accept="image/*">
                     </div>
-
+                    
                     <div class="form-actions">
                         <button type="submit" class="btn btn-primary">Save Changes</button>
                         <button type="button" class="btn btn-secondary" onclick="toggleEditForm()">Cancel</button>
@@ -685,35 +535,35 @@
 </div>
 
 <script>
-    function toggleEditForm() {
-        const display = document.getElementById('infoDisplay');
-        const form = document.getElementById('editForm');
-
-        if (form.classList.contains('active')) {
-            form.classList.remove('active');
-            display.style.display = 'block';
-        } else {
-            form.classList.add('active');
-            display.style.display = 'none';
-        }
+function toggleEditForm() {
+    const display = document.getElementById('infoDisplay');
+    const form = document.getElementById('editForm');
+    
+    if (form.classList.contains('active')) {
+        form.classList.remove('active');
+        display.style.display = 'block';
+    } else {
+        form.classList.add('active');
+        display.style.display = 'none';
     }
+}
 
-    // Menu item click handler
-    document.querySelectorAll('.menu-item').forEach(item => {
-        item.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
-            this.classList.add('active');
-
-            // Here you can load different sections via AJAX
-            const section = this.getAttribute('href').substring(1);
-            loadSection(section);
-        });
+// Menu item click handler
+document.querySelectorAll('.menu-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Here you can load different sections via AJAX
+        const section = this.getAttribute('href').substring(1);
+        loadSection(section);
     });
+});
 
-    function loadSection(section) {
-        // You can implement AJAX loading here
-        console.log('Loading section:', section);
-    }
+function loadSection(section) {
+    // You can implement AJAX loading here
+    console.log('Loading section:', section);
+}
 </script>
 {% endblock %}

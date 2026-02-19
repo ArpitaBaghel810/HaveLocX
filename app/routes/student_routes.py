@@ -99,14 +99,19 @@ def skill_gap_analysis():
 @login_required
 def profile():
     if request.method == 'POST':
-        current_user.name = request.form.get('name')
-        current_user.skills = request.form.get('skills')
+        # Update profile fields
+        current_user.full_name = request.form.get('full_name', current_user.full_name)
+        current_user.skills = request.form.get('skills', current_user.skills)
+        current_user.branch = request.form.get('branch', current_user.branch)
+        current_user.course = request.form.get('course', current_user.course)
+        current_user.gender = request.form.get('gender', current_user.gender)
         
         db.session.commit()
         flash('Profile updated successfully!', 'success')
         return redirect(url_for('student.profile'))
     
-    return render_template('student/profile.html')
+    # Pass the current_user as 'student' to the template
+    return render_template('student/profile.html', student=current_user)
 
 @bp.route('/profile/update', methods=['POST'])
 @login_required
@@ -121,8 +126,12 @@ def update_profile():
             file = request.files['profile_pic']
             if file and file.filename:
                 # Save file logic here
+                from werkzeug.utils import secure_filename
+                import os
+                from flask import current_app
+                
                 filename = secure_filename(f"user_{current_user.id}_{file.filename}")
-                file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+                file.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
                 current_user.profile_pic = filename
         
         db.session.commit()

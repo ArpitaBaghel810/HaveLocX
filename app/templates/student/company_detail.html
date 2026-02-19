@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+
+{% block title %}{{ company.name }} - HireInsight{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="container">
+        <!-- Back Button -->
+        <a href="{{ url_for('student.companies') }}" class="back-btn">← Back to Companies</a>
+        
+        <!-- Company Header -->
+        <div class="company-header">
+            <div class="company-logo-large">
+                {% if company.logo %}
+                    <img src="{{ url_for('static', filename='uploads/' + company.logo) }}" alt="{{ company.name }}">
+                {% else %}
+                    <div class="logo-placeholder-large">{{ company.name[0] }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="company-title">
+                <h1>{{ company.name }}</h1>
+                <p class="company-tagline">{{ company.description[:200] }}</p>
+                
+                <div class="company-meta">
+                    <span class="meta-item">💰 ₹{{ company.package }} LPA</span>
+                    <span class="meta-item">📍 Multiple Locations</span>
+                    <span class="meta-item">📅 Apply by: Dec 2026</span>
+                </div>
+            </div>
+            
+            <div class="company-actions">
+                {% if applied %}
+                    <button class="btn-applied" disabled>✅ Already Applied</button>
+                {% else %}
+                    <form action="{{ url_for('student.apply', company_id=company.id) }}" method="POST">
+                        <button type="submit" class="btn-apply" 
+                                {% if not skill_analysis.has_all %}disabled title="You don't meet all skill requirements"{% endif %}>
+                            Apply Now
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="detail-grid">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- About Section -->
+                <div class="info-card">
+                    <h2>About {{ company.name }}</h2>
+                    <p>{{ company.description or 'No description available.' }}</p>
+                </div>
+                
+                <!-- Requirements Section -->
+                <div class="info-card">
+                    <h2>Requirements</h2>
+                    
+                    <div class="requirements-list">
+                        <div class="requirement-item">
+                            <span class="req-label">Required Skills:</span>
+                            <div class="skill-tags">
+                                {% if company.required_skills %}
+                                    {% for skill in company.required_skills.split(',') %}
+                                        <span class="skill-tag">{{ skill.strip() }}</span>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="requirement-item">
+                            <span class="req-label">Eligibility:</span>
+                            <span class="req-value">{{ company.eligibility_criteria or 'All branches eligible' }}</span>
+                        </div>
+                        
+                        <div class="requirement-item">
+                            <span class="req-label">Experience:</span>
+                            <span class="req-value">Freshers Welcome</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Skill Gap Analysis -->
+                <div class="info-card skill-gap-card">
+                    <h2>Your Skill Analysis</h2>
+                    
+                    <div class="match-percentage">
+                        <div class="percentage-circle">
+                            <span class="percentage">{{ skill_analysis.match_percentage }}%</span>
+                        </div>
+                        <p>Match with requirements</p>
+                    </div>
+                    
+                    {% if skill_analysis.missing %}
+                        <div class="missing-skills">
+                            <h3>Skills you need:</h3>
+                            <div class="skill-tags missing">
+                                {% for skill in skill_analysis.missing %}
+                                    <span class="skill-tag missing">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                            <p class="recommendation">{{ skill_analysis.message }}</p>
+                        </div>
+                    {% else %}
+                        <div class="perfect-match">
+                            <span class="perfect-icon">🎯</span>
+                            <h3>Perfect Match!</h3>
+                            <p>You have all the required skills. Apply now!</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Application Status -->
+                {% if applied %}
+                <div class="info-card application-status">
+                    <h2>Application Status</h2>
+                    <div class="status-timeline">
+                        <div class="status-step completed">
+                            <span class="step-icon">✓</span>
+                            <span class="step-text">Applied</span>
+                        </div>
+                        <div class="status-step">
+                            <span class="step-icon">○</span>
+                            <span class="step-text">Shortlisted</span>
+                        </div>
+                        <div class="status-step">
+                            <span class="step-icon">○</span>
+                            <span class="step-text">Interview</span>
+                        </div>
+                        <div class="status-step">
+                            <span class="step-icon">○</span>
+                            <span class="step-text">Selected</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.detail-container {
+    padding: 40px 0;
+    min-height: calc(100vh - 80px);
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.back-btn:hover {
+    color: #667eea;
+}
+
+/* Company Header */
+.company-header {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 30px;
+    align-items: center;
+}
+
+.company-logo-large {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-placeholder-large {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.company-logo-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 60px;
+}
+
+.company-title h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.company-tagline {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.company-meta {
+    display: flex;
+    gap: 20px;
+}
+
+.meta-item {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.btn-apply {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.btn-apply:hover {
+    transform: translateY(-2px);
+}
+
+.btn-apply:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-applied {
+    background: #28a745;
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: default;
+}
+
+/* Detail Grid */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+}
+
+.info-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.info-card h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+/* Requirements */
+.requirements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.requirement-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.req-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.req-value {
+    color: #333;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.skill-tag.missing {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Skill Gap Analysis */
+.skill-gap-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.skill-gap-card h2 {
+    color: white;
+    border-bottom-color: rgba(255,255,255,0.2);
+}
+
+.match-percentage {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.percentage-circle {
+    width: 100px;
+    height: 100px;
+    border: 4px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+}
+
+.percentage {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.missing-skills h3 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.recommendation {
+    margin-top: 15px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.perfect-match {
+    text-align: center;
+}
+
+.perfect-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Application Status */
+.application-status {
+    background: #f8f9fa;
+}
+
+.status-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.status-step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-step.completed .step-icon {
+    background: #28a745;
+    color: white;
+}
+
+.step-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.step-text {
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .company-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .company-logo-large {
+        margin: 0 auto;
+    }
+    
+    .company-meta {
+        justify-content: center;
+    }
+    
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
