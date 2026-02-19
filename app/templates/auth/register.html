@@ -1,0 +1,511 @@
+{% extends "base.html" %}
+
+{% block title %}Register - HireInsight{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Create Account 🚀</h2>
+            <p>Join HireInsight to start your placement journey</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('auth.register') }}" class="auth-form" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="name">
+                    <i class="icon">👤</i> Full Name
+                </label>
+                <input type="text" id="name" name="name" required 
+                       placeholder="Enter your full name"
+                       value="{{ request.form.name }}">
+                <div class="error-message" id="name-error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">
+                    <i class="icon">📧</i> Email Address
+                </label>
+                <input type="email" id="email" name="email" required 
+                       placeholder="Enter your email"
+                       value="{{ request.form.email }}">
+                <div class="error-message" id="email-error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">
+                    <i class="icon">🔒</i> Password
+                </label>
+                <input type="password" id="password" name="password" required 
+                       placeholder="Create a strong password"
+                       minlength="6">
+                <div class="password-strength">
+                    <div class="strength-bar" id="strength-bar"></div>
+                </div>
+                <div class="error-message" id="password-error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirm-password">
+                    <i class="icon">🔒</i> Confirm Password
+                </label>
+                <input type="password" id="confirm-password" name="confirm_password" required 
+                       placeholder="Re-enter your password">
+                <div class="error-message" id="confirm-error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="skills">
+                    <i class="icon">💡</i> Your Skills
+                </label>
+                <textarea id="skills" name="skills" rows="3" 
+                          placeholder="e.g., Python, Java, SQL, JavaScript, React (comma separated)">{{ request.form.skills }}</textarea>
+                <small class="hint">Separate skills with commas</small>
+            </div>
+            
+            <div class="form-group terms-group">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <span class="checkmark"></span>
+                    I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                </label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block" id="register-btn">
+                <span class="btn-text">Create Account</span>
+                <span class="btn-loader" style="display: none;">⏳</span>
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('auth.login') }}">Sign In</a></p>
+        </div>
+        
+        <div class="demo-info">
+            <h4>🎯 Why Join HireInsight?</h4>
+            <ul class="benefits-list">
+                <li>✓ Access to top companies</li>
+                <li>✓ Skill gap analysis</li>
+                <li>✓ Track your applications</li>
+                <li>✓ Placement analytics</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+.auth-container {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.auth-form label i {
+    font-style: normal;
+    font-size: 1.2rem;
+}
+
+.auth-form input,
+.auth-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+    background: white;
+}
+
+.auth-form input:focus,
+.auth-form textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.auth-form input.error,
+.auth-form textarea.error {
+    border-color: #dc3545;
+}
+
+.auth-form textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+.hint {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+/* Password strength indicator */
+.password-strength {
+    margin-top: 8px;
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.strength-bar.weak {
+    width: 33.33%;
+    background: #dc3545;
+}
+
+.strength-bar.medium {
+    width: 66.66%;
+    background: #ffc107;
+}
+
+.strength-bar.strong {
+    width: 100%;
+    background: #28a745;
+}
+
+/* Terms checkbox */
+.terms-group {
+    margin: 20px 0;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.checkbox-container input {
+    width: auto;
+    margin-right: 10px;
+}
+
+.terms-link {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+/* Button styles */
+.btn-block {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-loader {
+    margin-left: 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Auth footer */
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.auth-footer a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Demo info section */
+.demo-info {
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+    border-radius: 10px;
+}
+
+.demo-info h4 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.benefits-list li {
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 30px 20px;
+    }
+    
+    .auth-header h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Loading state */
+.btn.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn.loading .btn-text {
+    opacity: 0.7;
+}
+
+.btn.loading .btn-loader {
+    display: inline-block !important;
+}
+</style>
+
+<script>
+// Form validation
+function validateForm() {
+    let isValid = true;
+    
+    // Get form fields
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirm = document.getElementById('confirm-password');
+    const terms = document.getElementById('terms');
+    
+    // Clear previous errors
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+    document.querySelectorAll('input, textarea').forEach(el => el.classList.remove('error'));
+    
+    // Validate name
+    if (!name.value.trim()) {
+        showError(name, 'Name is required');
+        isValid = false;
+    } else if (name.value.trim().length < 2) {
+        showError(name, 'Name must be at least 2 characters');
+        isValid = false;
+    }
+    
+    // Validate email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.value.trim()) {
+        showError(email, 'Email is required');
+        isValid = false;
+    } else if (!emailRegex.test(email.value)) {
+        showError(email, 'Please enter a valid email address');
+        isValid = false;
+    }
+    
+    // Validate password
+    if (!password.value) {
+        showError(password, 'Password is required');
+        isValid = false;
+    } else if (password.value.length < 6) {
+        showError(password, 'Password must be at least 6 characters');
+        isValid = false;
+    }
+    
+    // Validate confirm password
+    if (!confirm.value) {
+        showError(confirm, 'Please confirm your password');
+        isValid = false;
+    } else if (password.value !== confirm.value) {
+        showError(confirm, 'Passwords do not match');
+        isValid = false;
+    }
+    
+    // Validate terms
+    if (!terms.checked) {
+        alert('Please accept the Terms of Service and Privacy Policy');
+        isValid = false;
+    }
+    
+    // Show loading state if valid
+    if (isValid) {
+        const btn = document.getElementById('register-btn');
+        btn.classList.add('loading');
+    }
+    
+    return isValid;
+}
+
+function showError(field, message) {
+    field.classList.add('error');
+    const errorDiv = field.parentElement.querySelector('.error-message') || 
+                    document.getElementById(field.id + '-error');
+    if (errorDiv) {
+        errorDiv.textContent = message;
+    }
+}
+
+// Password strength checker
+document.getElementById('password').addEventListener('input', function() {
+    const password = this.value;
+    const strengthBar = document.getElementById('strength-bar');
+    
+    // Remove all classes
+    strengthBar.className = 'strength-bar';
+    
+    if (password.length === 0) {
+        strengthBar.style.width = '0';
+        return;
+    }
+    
+    // Check password strength
+    let strength = 0;
+    
+    // Length check
+    if (password.length >= 8) strength += 1;
+    if (password.length >= 12) strength += 1;
+    
+    // Character variety checks
+    if (/[a-z]/.test(password)) strength += 1;
+    if (/[A-Z]/.test(password)) strength += 1;
+    if (/[0-9]/.test(password)) strength += 1;
+    if (/[^a-zA-Z0-9]/.test(password)) strength += 1;
+    
+    // Update strength bar
+    if (strength <= 2) {
+        strengthBar.classList.add('weak');
+    } else if (strength <= 4) {
+        strengthBar.classList.add('medium');
+    } else {
+        strengthBar.classList.add('strong');
+    }
+});
+
+// Real-time email validation
+document.getElementById('email').addEventListener('blur', function() {
+    const email = this.value;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    if (email && !emailRegex.test(email)) {
+        showError(this, 'Please enter a valid email address');
+    } else {
+        this.classList.remove('error');
+        const errorDiv = this.parentElement.querySelector('.error-message');
+        if (errorDiv) errorDiv.textContent = '';
+    }
+});
+
+// Real-time password match
+document.getElementById('confirm-password').addEventListener('input', function() {
+    const password = document.getElementById('password').value;
+    const confirm = this.value;
+    
+    if (confirm && password !== confirm) {
+        showError(this, 'Passwords do not match');
+    } else {
+        this.classList.remove('error');
+        const errorDiv = this.parentElement.querySelector('.error-message');
+        if (errorDiv) errorDiv.textContent = '';
+    }
+});
+
+// Prevent double submission
+document.querySelector('form').addEventListener('submit', function(e) {
+    const btn = document.getElementById('register-btn');
+    if (btn.classList.contains('loading')) {
+        e.preventDefault();
+    }
+});
+
+// Auto-format skills input
+document.getElementById('skills').addEventListener('input', function() {
+    let value = this.value;
+    // Remove extra commas and spaces
+    value = value.replace(/,\s*,/g, ',');
+    value = value.replace(/^\s+|\s+$/g, '');
+    this.value = value;
+});
+</script>
+{% endblock %}
