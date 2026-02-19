@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<a href="{{ url_for('admin.students') }}" class="btn btn-primary">View Students</a>
+<a href="{{ url_for('admin.companies') }}" class="btn btn-success">View Companies</a>
+<a href="{{ url_for('admin.analytics') }}" class="btn btn-info">Analytics</a>
+<a href="{{ url_for('admin.duplicate_logs') }}" class="btn btn-danger">Duplicate Logs</a>
+
+{% endblock %}

@@ -1,10 +1,13 @@
 import os
-from dotenv import load_dotenv
-
-load_dotenv()
 
 class Config:
-    SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
+    SECRET_KEY = 'your-secret-key'
+
+    # Database Configuration
     SQLALCHEMY_DATABASE_URI = 'sqlite:///hireinsight.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    DEBUG = True
+
+    # File upload settings
+    UPLOAD_FOLDER = os.path.join('app', 'static', 'uploads')
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB
+    ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}

@@ -25,16 +25,20 @@ def create_app():
         
         # Create all tables
         db.create_all()
+        print("✅ Database tables created!")
         
         # Create admin user if not exists
         from app.models import Student
         admin = Student.query.filter_by(email='admin@hireinsight.com').first()
         if not admin:
             admin = Student(
-                name='Admin',
+                full_name='Admin',
                 email='admin@hireinsight.com',
                 password=bcrypt.generate_password_hash('admin123').decode('utf-8'),
-                skills='Admin'
+                skills='Admin',
+                roll_number='ADMIN001',
+                is_verified=True,
+                verification_status='Verified'
             )
             db.session.add(admin)
             db.session.commit()

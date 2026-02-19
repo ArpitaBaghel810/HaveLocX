@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Apply to {{ company.name }}</h2>
+
+<p>{{ company.description }}</p>
+
+<form method="POST">
+    <button class="btn btn-primary">Confirm Application</button>
+</form>
+
+{% endblock %}

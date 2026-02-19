@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Company Listings</h2>
+
+{% for company in companies %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ company.name }}</h5>
+        <p>{{ company.description }}</p>
+    </div>
+</div>
+{% else %}
+<p>No companies found.</p>
+{% endfor %}
+
+{% endblock %}

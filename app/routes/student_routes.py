@@ -107,3 +107,33 @@ def profile():
         return redirect(url_for('student.profile'))
     
     return render_template('student/profile.html')
+
+@bp.route('/profile/update', methods=['POST'])
+@login_required
+def update_profile():
+    if request.method == 'POST':
+        # Update basic info
+        current_user.full_name = request.form.get('full_name', current_user.full_name)
+        current_user.skills = request.form.get('skills', current_user.skills)
+        
+        # Handle profile picture upload
+        if 'profile_pic' in request.files:
+            file = request.files['profile_pic']
+            if file and file.filename:
+                # Save file logic here
+                filename = secure_filename(f"user_{current_user.id}_{file.filename}")
+                file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+                current_user.profile_pic = filename
+        
+        db.session.commit()
+        flash('Profile updated successfully!', 'success')
+    
+    return redirect(url_for('student.profile'))
+
+@bp.route('/request-verification')
+@login_required
+def request_verification():
+    current_user.verification_status = 'Requested'
+    db.session.commit()
+    flash('Verification request sent to placement team!', 'info')
+    return redirect(url_for('student.profile'))
